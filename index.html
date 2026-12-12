@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Frontier Star — Space Western Racer</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #07050a; font-family: Georgia, "Times New Roman", serif; color: #f6e7cb; }
+  canvas { display: block; outline: none; }
+  #hud {
+    position: fixed; left: 16px; top: 14px; display: none; gap: 18px;
+    background: rgba(24, 14, 8, 0.72); border: 1px solid #c68b3c; border-radius: 6px;
+    padding: 8px 14px; font-size: 15px; letter-spacing: 0.4px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.45); z-index: 10;
+  }
+  #hud span b { color: #ffbe5c; }
+  #status {
+    position: fixed; right: 16px; top: 14px; display: none;
+    background: rgba(24, 14, 8, 0.72); border: 1px solid #c68b3c; border-radius: 6px;
+    padding: 6px 12px; font: 12.5px Menlo, Consolas, monospace; color: #f6e7cb; z-index: 10;
+  }
+  #overlay {
+    position: fixed; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center;
+    background: radial-gradient(circle at center, rgba(35, 18, 10, 0.78), rgba(8, 5, 10, 0.92));
+    text-align: center; padding: 24px; z-index: 20;
+  }
+  #overlay h1 { margin: 0 0 8px; font-size: 46px; color: #ffbe5c; text-shadow: 0 3px 16px rgba(255,140,40,0.4); letter-spacing: 2px; }
+  #overlay p { max-width: 560px; line-height: 1.55; color: #ebd9ba; margin: 6px 0; }
+  #overlay .controls {
+    margin: 16px 0; padding: 12px 18px; border: 1px solid #8c5a2b; border-radius: 6px;
+    background: rgba(15, 9, 6, 0.7); font: 13px/1.8 Menlo, Consolas, monospace; text-align: left;
+  }
+  #overlay button {
+    margin-top: 12px; padding: 11px 28px; font-size: 16px; font-weight: bold; font-family: inherit;
+    background: #c67628; color: #fff8eb; border: 1px solid #ffbe5c; border-radius: 6px; cursor: pointer;
+  }
+  #overlay button:hover { background: #df8934; }
+  #err {
+    position: fixed; inset: 20px; color: #fdd; background: rgba(60,0,0,0.92);
+    padding: 16px; font: 13px Menlo, monospace; white-space: pre-wrap; display: none; border-radius: 8px; z-index: 99;
+  }
+  #reticle {
+    position: fixed; left: 50%; top: 50%; width: 22px; height: 22px;
+    transform: translate(-50%, -50%); pointer-events: none; display: none; z-index: 8;
+    border: 1.5px solid rgba(255, 198, 92, 0.72); border-radius: 50%;
+    box-shadow: 0 0 8px rgba(255, 165, 50, 0.35);
+  }
+  #reticle::after {
+    content: ""; position: absolute; left: 50%; top: 50%; width: 4px; height: 4px;
+    transform: translate(-50%, -50%); border-radius: 50%; background: #ffcf6e;
+  }
+  #settings {
+    position: fixed; right: 16px; bottom: 14px; display: flex; align-items: center; gap: 10px;
+    background: rgba(24, 14, 8, 0.72); border: 1px solid #c68b3c; border-radius: 6px;
+    padding: 6px 12px; font: 12.5px Menlo, Consolas, monospace; color: #f6e7cb; z-index: 15;
+  }
+  #settings input[type="range"] { width: 110px; accent-color: #ffbe5c; cursor: pointer; }
+  #settings b { color: #ffbe5c; min-width: 36px; text-align: right; }
+</style>
+<script type="importmap">
+{ "imports": {
+    "three": "./vendor/three.webgpu.js",
+    "three/webgpu": "./vendor/three.webgpu.js",
+    "three/tsl": "./vendor/three.tsl.js",
+    "three/addons/": "./vendor/addons/"
+} }
+</script>
+</head>
+<body>
+<div id="err"></div>
+<div id="hud">
+  <span>Lives: <b id="hud-lives">★★★</b></span>
+  <span>Bounties: <b id="hud-score">0</b></span>
+  <span>Frontier Planet: <b id="hud-dist">---</b></span>
+  <span>Speed: <b id="hud-speed">---</b></span>
+</div>
+<div id="status"></div>
+<div id="overlay"></div>
+<div id="reticle"></div>
+<div id="settings">
+  <label for="asteroid-speed">Asteroid Speed:</label>
+  <input id="asteroid-speed" type="range" min="0" max="3" step="0.1" value="1">
+  <b id="asteroid-speed-val">1.0x</b>
+</div>
+
+<script type="module">
+  const fail = e => {
+    const el = document.getElementById('err');
+    el.style.display = 'block';
+    el.textContent += (e && (e.stack || e.message || e)) + '\n';
+  };
+  addEventListener('error', e => fail(e.error || e.message));
+  addEventListener('unhandledrejection', e => fail(e.reason));
+  if (location.protocol === 'file:') {
+    fail('Run a local server:  python -m http.server 8405  and open http://localhost:8405/');
+  } else {
+    import('./src/main.js').catch(fail);
+  }
+</script>
+</body>
+</html>
