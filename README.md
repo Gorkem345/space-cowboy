@@ -3,7 +3,7 @@
 A Space-Western 3D space-racer built with **Three.js r187 (0.187.0)**, **WebGPURenderer**, and **TSL**. Pilot a brass-and-iron frontier starfighter—complete with Texas longhorns, a 3D cowboy hat, golden sheriff stars, and spinning revolver thruster drums—through a tumbling outlaw asteroid belt and moving wooden trail barriers to reach the Red Canyon Frontier Planet before losing all three lives.
 
 - **Author:** İsa Görkem Akdoğan (34480)
-- **GitHub Repository:** `<YOUR_GITHUB_REPO_URL>` *(replace with your repository link)*
+- **GitHub Repository:** `https://github.com/Gorkem345/space-cowboy.git`
 
 ---
 
